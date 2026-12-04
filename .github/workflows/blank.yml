@@ -1,36 +1,39 @@
-# This is a basic workflow to help you get started with Actions
+name: Commits por proyecto
 
-name: CI
-
-# Controls when the workflow will run
 on:
-  # Triggers the workflow on push or pull request events but only for the "main" branch
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
+  schedule:
+    - cron: "17 9 * * *"   # todos los días, ~06:17 hora de Chile
+  workflow_dispatch:        # permite ejecutarlo a mano desde la pestaña Actions
 
-  # Allows you to run this workflow manually from the Actions tab
-  workflow_dispatch:
+permissions:
+  contents: write
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
-  # This workflow contains a single job called "build"
-  build:
-    # The type of runner that the job will run on
+  update:
     runs-on: ubuntu-latest
-
-    # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v4
 
-      # Runs a single command using the runners shell
-      - name: Run a one-line script
-        run: echo Hello, world!
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
 
-      # Runs a set of commands using the runners shell
-      - name: Run a multi-line script
+      - name: Generar tarjetas de commits
+        env:
+          GH_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
+          GH_USER: marcolopez123
+          PRIVATE_MODE: anonymize   # show | anonymize | group
+          MAX_REPOS: 6
+        run: node scripts/commit-stats.mjs
+
+      - name: Guardar cambios
         run: |
-          echo Add other actions to build,
-          echo test, and deploy your project.
+          git add assets/
+          if git diff --cached --quiet; then
+            echo "Sin cambios"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualizar tarjeta de commits por proyecto"
+          git push
