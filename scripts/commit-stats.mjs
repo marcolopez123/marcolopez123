@@ -12,6 +12,8 @@
 //   MAX_REPOS     Proyectos a mostrar (por defecto: 6)
 //   OUT_DIR       Carpeta de salida (por defecto: assets)
 //   EXCLUDE_REPOS Repos a ocultar, separados por coma (por defecto: el repo del perfil)
+//   INCLUDE_REPOS Si se indica, SOLO se muestran estos repos (separados por coma)
+//   REPO_LABELS   Nombres para mostrar: "repo=Etiqueta; otro-repo=Otra etiqueta"
 //   MOCK_FILE     (solo pruebas) JSON con una respuesta simulada de la API
 //   NOW           (solo pruebas) fecha "hoy" en formato YYYY-MM-DD
 
@@ -23,6 +25,14 @@ const MAX_REPOS = Number(process.env.MAX_REPOS || 6);
 const OUT_DIR = process.env.OUT_DIR || "assets";
 // Repos que no se muestran (por defecto, el propio repo del perfil). Separados por coma.
 const EXCLUDE = (process.env.EXCLUDE_REPOS ?? USER).split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
+const INCLUDE = (process.env.INCLUDE_REPOS || "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
+const wanted = (name) => {
+  const n = name.toLowerCase();
+  return INCLUDE.length ? INCLUDE.includes(n) : !EXCLUDE.includes(n);
+};
+const LABELS = Object.fromEntries(
+  (process.env.REPO_LABELS || "").split(";").map((x) => x.split("=").map((y) => y.trim())).filter(([k, v]) => k && v).map(([k, v]) => [k.toLowerCase(), v])
+);
 const TZ = "America/Santiago";
 const TODAY = process.env.NOW || new Date().toLocaleDateString("en-CA", { timeZone: TZ });
 
@@ -102,9 +112,10 @@ async function loadData() {
     const data = await gql(QUERY_REPOS, { login: USER, since, cursor, hcursor: null });
     user = data.user;
     for (const r of user.repositories.nodes) {
-      if (r.isFork || EXCLUDE.includes(r.name.toLowerCase())) continue;
+      if (!wanted(r.name) || (r.isFork && !INCLUDE.length)) continue;
       let h = r.defaultBranchRef?.target?.history;
-      if (!h || !h.totalCount) continue;
+      if ((!h || !h.totalCount) && !INCLUDE.length) continue;
+      if (!h) h = { nodes: [], pageInfo: { hasNextPage: false } };
       const dates = h.nodes.map((n) => localDate(n.committedDate));
       while (h.pageInfo.hasNextPage) {
         const more = await gql(QUERY_HISTORY, { owner: USER, name: r.name, since, hcursor: h.pageInfo.endCursor });
@@ -122,6 +133,11 @@ async function loadData() {
     cursor = user.repositories.pageInfo.hasNextPage ? user.repositories.pageInfo.endCursor : null;
   } while (cursor);
 
+  if (INCLUDE.length) {
+    const found = new Set(repos.map((r) => r.name.toLowerCase()));
+    const missing = INCLUDE.filter((n) => !found.has(n));
+    if (missing.length) console.warn(`⚠️  No encontré estos repos (revisa el nombre o el acceso del token): ${missing.join(", ")}`);
+  }
   return { name: user.name, avatarUrl: user.avatarUrl, repos };
 }
 
@@ -157,7 +173,7 @@ function buildProjects(list) {
       if (b >= 0) spark[b]++;
       if (!last || d > last) last = d;
     }
-    return { name: r.name, isPrivate: r.isPrivate, lang: r.lang, langColor: r.langColor, commits: r.dates.length, spark, last };
+    return { name: LABELS[r.name.toLowerCase()] || r.name, isPrivate: r.isPrivate, lang: r.lang, langColor: r.langColor, commits: r.dates.length, spark, last };
   });
 
   if (PRIVATE_MODE === "group") {
@@ -323,7 +339,7 @@ ${icon(k.icon, x + 16, y + 15, t.bar)}
   d.rows.forEach((r, i) => {
     const top = y + i * rowH, cy = top + rowH / 2;
     const delay = (0.25 + i * 0.08).toFixed(2);
-    const w = Math.max(4, Math.round((r.commits / max) * C.barW));
+    const w = r.commits ? Math.max(4, Math.round((r.commits / max) * C.barW)) : 0;
     const pct = d.total ? Math.round((r.commits / d.total) * 100) : 0;
     const nameX = C.name + (r.isPrivate ? 17 : 0);
     if (i % 2 === 0) add(`<rect x="${P - 10}" y="${top + 2}" width="${IW + 20}" height="${rowH - 4}" rx="8" fill="${t.bg2}"/>`);
@@ -442,7 +458,7 @@ ${parts.join("\n")}
 
 // ---------- Main ----------
 const src = await loadData();
-const repoList = src.repos.filter((r) => r.dates.length && !EXCLUDE.includes(r.name.toLowerCase()));
+const repoList = src.repos.filter((r) => wanted(r.name) && (r.dates.length || INCLUDE.length));
 const { rows, all } = buildProjects(repoList);
 const allDates = repoList.flatMap((r) => r.dates);
 
