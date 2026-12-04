@@ -31,7 +31,7 @@ query ($login: String!) {
       }
       commitContributionsByRepository(maxRepositories: 100) {
         repository { name isPrivate primaryLanguage { name color } }
-        contributions(first: 100, orderBy: { direction: DESC }) {
+        contributions(first: 100, orderBy: { field: OCCURRED_AT, direction: DESC }) {
           totalCount
           nodes { occurredAt commitCount }
         }
