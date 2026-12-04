@@ -77,4 +77,3 @@ Construyo aplicaciones web full-stack con **Vue/Nuxt + Laravel/PHP**, desde la A
 <p align="center">
   ¿Tienes un proyecto en mente? <a href="mailto:mlopez@escala360.cl">Escríbeme</a> y conversemos.
 </p>
-
