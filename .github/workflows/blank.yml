@@ -22,8 +22,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
           GH_USER: marcolopez123
-          PRIVATE_MODE: anonymize   # show | anonymize | group
-          MAX_REPOS: 6
+          PRIVATE_MODE: show        # show | anonymize | group
+          MAX_REPOS: 7
+          INCLUDE_REPOS: "app-nativa-escala360, lof_api, loft_front, aconta, api-a-conta, api_escala, frot_escala"
+          REPO_LABELS: "app-nativa-escala360=Escala 360 · App iOS; aconta=Aconta · Frontend; api-a-conta=Aconta · API; api_escala=Escala 360 · API; frot_escala=Escala 360 · Frontend; lof_api=LOF · API; loft_front=LOF · Frontend"
         run: node scripts/commit-stats.mjs
 
       - name: Guardar cambios
