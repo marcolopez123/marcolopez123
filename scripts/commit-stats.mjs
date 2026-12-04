@@ -1,12 +1,17 @@
 // Panel de actividad de GitHub (incluye repos privados) en SVG, versión oscura y clara:
 //   assets/commits-dark.svg y assets/commits-light.svg
 //
+// Cuenta los commits directamente desde la rama principal de cada repo tuyo
+// (últimos 12 meses). Así no depende de que GitHub te atribuya cada commit
+// por email, y aparecen todos tus proyectos. Se omiten los forks.
+//
 // Variables de entorno:
 //   GH_TOKEN      Token personal con acceso a tus repos (obligatorio)
 //   GH_USER       Usuario de GitHub (por defecto: marcolopez123)
 //   PRIVATE_MODE  show | anonymize | group   (por defecto: anonymize)
 //   MAX_REPOS     Proyectos a mostrar (por defecto: 6)
 //   OUT_DIR       Carpeta de salida (por defecto: assets)
+//   EXCLUDE_REPOS Repos a ocultar, separados por coma (por defecto: el repo del perfil)
 //   MOCK_FILE     (solo pruebas) JSON con una respuesta simulada de la API
 //   NOW           (solo pruebas) fecha "hoy" en formato YYYY-MM-DD
 
@@ -16,27 +21,38 @@ const USER = process.env.GH_USER || "marcolopez123";
 const PRIVATE_MODE = process.env.PRIVATE_MODE || "anonymize";
 const MAX_REPOS = Number(process.env.MAX_REPOS || 6);
 const OUT_DIR = process.env.OUT_DIR || "assets";
+// Repos que no se muestran (por defecto, el propio repo del perfil). Separados por coma.
+const EXCLUDE = (process.env.EXCLUDE_REPOS ?? USER).split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
 const TZ = "America/Santiago";
 const TODAY = process.env.NOW || new Date().toLocaleDateString("en-CA", { timeZone: TZ });
 
-const QUERY = `
-query ($login: String!) {
+const HISTORY = `
+  history(since: $since, first: 100, after: $hcursor) {
+    totalCount
+    pageInfo { hasNextPage endCursor }
+    nodes { committedDate }
+  }`;
+
+const QUERY_REPOS = `
+query ($login: String!, $since: GitTimestamp!, $cursor: String, $hcursor: String) {
   user(login: $login) {
     name
     avatarUrl(size: 112)
-    contributionsCollection {
-      contributionCalendar {
-        totalContributions
-        weeks { contributionDays { date weekday contributionCount } }
-      }
-      commitContributionsByRepository(maxRepositories: 100) {
-        repository { name isPrivate primaryLanguage { name color } }
-        contributions(first: 100, orderBy: { field: OCCURRED_AT, direction: DESC }) {
-          totalCount
-          nodes { occurredAt commitCount }
-        }
+    repositories(first: 50, after: $cursor, ownerAffiliations: OWNER, orderBy: { field: PUSHED_AT, direction: DESC }) {
+      pageInfo { hasNextPage endCursor }
+      nodes {
+        name isPrivate isFork
+        primaryLanguage { name color }
+        defaultBranchRef { target { ... on Commit { ${HISTORY} } } }
       }
     }
+  }
+}`;
+
+const QUERY_HISTORY = `
+query ($owner: String!, $name: String!, $since: GitTimestamp!, $hcursor: String) {
+  repository(owner: $owner, name: $name) {
+    defaultBranchRef { target { ... on Commit { ${HISTORY} } } }
   }
 }`;
 
@@ -45,33 +61,68 @@ const THEMES = {
   dark: {
     bg: "#1a1b27", bg2: "#1f2133", tile: "#222538", border: "#2c3048",
     title: "#c0caf5", text: "#a9b1d6", muted: "#6b7394",
-    track: "#262a3f", bar: "#7aa2f7", lock: "#e0af68", glow: "#7aa2f7",
-    heat: ["#262a3f", "#2b3f6b", "#3d5a99", "#5b7fd0", "#7aa2f7"],
-  },
+    track: "#262a3f", bar: "#7aa2f7", barSoft: "#4a62a6",
+    heat: ["#20233a", "#33508f", "#4f73c4", "#7aa2f7", "#b4ccff"], lock: "#e0af68", glow: "#7aa2f7",
+      },
   light: {
     bg: "#ffffff", bg2: "#f6f8fa", tile: "#f6f8fa", border: "#d8dee4",
     title: "#1f2328", text: "#424a53", muted: "#6e7781",
-    track: "#eaeef2", bar: "#0969da", lock: "#9a6700", glow: "#0969da",
-    heat: ["#eaeef2", "#c6dcf7", "#8dbbef", "#4a90e2", "#0969da"],
-  },
+    track: "#eaeef2", bar: "#0969da", barSoft: "#8fb8ee",
+    heat: ["#f0f3f6", "#a8c8f0", "#5f9be3", "#1f6fd1", "#0a3f8a"], lock: "#9a6700", glow: "#0969da",
+      },
 };
 
 const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
 
 // ---------- Datos ----------
-async function gql() {
-  if (process.env.MOCK_FILE) return JSON.parse(await readFile(process.env.MOCK_FILE, "utf8"));
+async function gql(query, variables) {
   const token = process.env.GH_TOKEN;
   if (!token) throw new Error("Falta GH_TOKEN");
   const res = await fetch("https://api.github.com/graphql", {
     method: "POST",
     headers: { Authorization: `bearer ${token}`, "Content-Type": "application/json", "User-Agent": "commit-stats" },
-    body: JSON.stringify({ query: QUERY, variables: { login: USER } }),
+    body: JSON.stringify({ query, variables }),
   });
   const json = await res.json();
   if (!res.ok || json.errors) throw new Error(`Error de la API: ${JSON.stringify(json.errors || json)}`);
-  return json;
+  return json.data;
+}
+
+const localDate = (iso) => new Date(iso).toLocaleDateString("en-CA", { timeZone: TZ });
+
+// Devuelve { name, avatarUrl, repos: [{ name, isPrivate, lang, langColor, dates: [YYYY-MM-DD] }] }
+async function loadData() {
+  if (process.env.MOCK_FILE) return JSON.parse(await readFile(process.env.MOCK_FILE, "utf8"));
+
+  const since = new Date(Date.parse(TODAY + "T00:00:00Z") - 365 * 86400000).toISOString();
+  const repos = [];
+  let cursor = null, user;
+  do {
+    const data = await gql(QUERY_REPOS, { login: USER, since, cursor, hcursor: null });
+    user = data.user;
+    for (const r of user.repositories.nodes) {
+      if (r.isFork || EXCLUDE.includes(r.name.toLowerCase())) continue;
+      let h = r.defaultBranchRef?.target?.history;
+      if (!h || !h.totalCount) continue;
+      const dates = h.nodes.map((n) => localDate(n.committedDate));
+      while (h.pageInfo.hasNextPage) {
+        const more = await gql(QUERY_HISTORY, { owner: USER, name: r.name, since, hcursor: h.pageInfo.endCursor });
+        h = more.repository.defaultBranchRef.target.history;
+        dates.push(...h.nodes.map((n) => localDate(n.committedDate)));
+      }
+      repos.push({
+        name: r.name,
+        isPrivate: r.isPrivate,
+        lang: r.primaryLanguage?.name || "Otro",
+        langColor: r.primaryLanguage?.color || "#8b949e",
+        dates,
+      });
+    }
+    cursor = user.repositories.pageInfo.hasNextPage ? user.repositories.pageInfo.endCursor : null;
+  } while (cursor);
+
+  return { name: user.name, avatarUrl: user.avatarUrl, repos };
 }
 
 async function avatarDataUri(url) {
@@ -101,21 +152,12 @@ function buildProjects(list) {
   let rows = list.map((r) => {
     const spark = new Array(12).fill(0);
     let last = null;
-    for (const n of r.contributions.nodes) {
-      const d = n.occurredAt.slice(0, 10);
+    for (const d of r.dates) {
       const b = bucketIndex(d);
-      if (b >= 0) spark[b] += n.commitCount;
+      if (b >= 0) spark[b]++;
       if (!last || d > last) last = d;
     }
-    return {
-      name: r.repository.name,
-      isPrivate: r.repository.isPrivate,
-      lang: r.repository.primaryLanguage?.name || "Otro",
-      langColor: r.repository.primaryLanguage?.color || "#8b949e",
-      commits: r.contributions.totalCount,
-      spark,
-      last,
-    };
+    return { name: r.name, isPrivate: r.isPrivate, lang: r.lang, langColor: r.langColor, commits: r.dates.length, spark, last };
   });
 
   if (PRIVATE_MODE === "group") {
@@ -155,17 +197,18 @@ function languages(all) {
   return langs;
 }
 
-function streaks(days) {
-  const sorted = days.filter((d) => d.date <= TODAY).sort((a, b) => a.date.localeCompare(b.date));
-  let longest = 0, run = 0;
+function streaks(daySet) {
+  const prev = (d) => new Date(Date.parse(d + "T12:00:00Z") - 86400000).toISOString().slice(0, 10);
+  const sorted = [...daySet].filter((d) => d <= TODAY).sort();
+  let longest = 0, run = 0, before = null;
   for (const d of sorted) {
-    run = d.contributionCount > 0 ? run + 1 : 0;
+    run = before && prev(d) === before ? run + 1 : 1;
     longest = Math.max(longest, run);
+    before = d;
   }
   let current = 0;
-  let i = sorted.length - 1;
-  if (i >= 0 && sorted[i].contributionCount === 0) i--; // hoy aún sin aportes no corta la racha
-  for (; i >= 0 && sorted[i].contributionCount > 0; i--) current++;
+  let d = daySet.has(TODAY) ? TODAY : prev(TODAY); // hoy aún sin commits no corta la racha
+  while (daySet.has(d)) { current++; d = prev(d); }
   return { current, longest };
 }
 
@@ -333,20 +376,19 @@ ${sparkline(r.spark, C.spark, cy - 13, C.sparkW, 26, t, delay)}
   });
   y += 42;
 
-  // --- Mapa de calor
-  add(`<text x="${P}" y="${y}" font-size="14" font-weight="700" fill="${t.title}">Contribuciones del año</text>
-<text x="${W - P}" y="${y}" text-anchor="end" font-size="11.5" fill="${t.muted}">${fmt(d.calendarTotal)} contribuciones · mes más activo: <tspan fill="${t.title}" font-weight="700">${esc(d.bestMonth)}</tspan></text>`);
+  // --- Mapa de calor (commits por día, 53 semanas)
+  add(`<text x="${P}" y="${y}" font-size="14" font-weight="700" fill="${t.title}">Commits del año</text>
+<text x="${W - P}" y="${y}" text-anchor="end" font-size="11.5" fill="${t.muted}">${fmt(d.total)} commits · ${fmt(d.activeDays)} días activos · mejor mes: <tspan fill="${t.title}" font-weight="700">${esc(d.bestMonth)}</tspan></text>`);
   y += 24;
   const cell = 11, pitch = 14, gx0 = P + 30;
-  const weeks = d.weeks;
-  const cMax = Math.max(1, ...weeks.flatMap((w) => w.contributionDays.map((x) => x.contributionCount)));
-  const level = (v) => (v === 0 ? 0 : v <= cMax * 0.25 ? 1 : v <= cMax * 0.5 ? 2 : v <= cMax * 0.75 ? 3 : 4);
+  const cMax = Math.max(1, ...d.grid.flat().map((c) => c.v));
+  // escala raíz: los días con pocos commits igual se notan
+  const level = (v) => (v === 0 ? 0 : Math.min(4, Math.max(1, Math.ceil(4 * Math.sqrt(v / cMax)))));
   let prevMonth = null;
-  weeks.forEach((w, wi) => {
-    const first = w.contributionDays[0];
-    const mo = Number(first.date.slice(5, 7)) - 1;
-    if (mo !== prevMonth && wi < weeks.length - 2) {
-      if (prevMonth !== null || Number(first.date.slice(8, 10)) <= 7)
+  d.grid.forEach((week, wi) => {
+    const mo = Number(week[0].date.slice(5, 7)) - 1;
+    if (mo !== prevMonth) {
+      if (prevMonth !== null && wi < d.grid.length - 2)
         add(`<text x="${gx0 + wi * pitch}" y="${y}" font-size="10.5" fill="${t.muted}">${MONTHS[mo]}</text>`);
       prevMonth = mo;
     }
@@ -355,19 +397,19 @@ ${sparkline(r.spark, C.spark, cy - 13, C.sparkW, 26, t, delay)}
   [["lun", 1], ["mié", 3], ["vie", 5]].forEach(([lbl, wd]) =>
     add(`<text x="${P}" y="${y + wd * pitch + 9}" font-size="10" fill="${t.muted}">${lbl}</text>`)
   );
-  weeks.forEach((w, wi) => {
-    const cells = w.contributionDays
-      .filter((x) => x.date <= TODAY)
-      .map((x) => `<rect x="${gx0 + wi * pitch}" y="${y + x.weekday * pitch}" width="${cell}" height="${cell}" rx="2.5" fill="${t.heat[level(x.contributionCount)]}"/>`)
+  d.grid.forEach((week, wi) => {
+    const cells = week
+      .filter((c) => c.date <= TODAY)
+      .map((c, k) => `<rect x="${gx0 + wi * pitch}" y="${y + c.wd * pitch}" width="${cell}" height="${cell}" rx="2.5" fill="${t.heat[level(c.v)]}"${c.v ? "" : ` stroke="${t.border}" stroke-opacity="0.5"`}><title>${c.date}: ${c.v} commit${c.v === 1 ? "" : "s"}</title></rect>`)
       .join("");
     add(`<g class="fade" style="animation-delay:${(0.7 + wi * 0.012).toFixed(3)}s">${cells}</g>`);
   });
   y += 7 * pitch + 18;
-  let kx = W - P - 5 * pitch - 30;
+  const kx = W - P - 5 * pitch - 30;
   add(`<text x="${kx - 8}" y="${y}" text-anchor="end" font-size="10.5" fill="${t.muted}">Menos</text>`);
   t.heat.forEach((c, i) => add(`<rect x="${kx + i * pitch}" y="${y - 10}" width="${cell}" height="${cell}" rx="2.5" fill="${c}"/>`));
   add(`<text x="${kx + 5 * pitch + 4}" y="${y}" font-size="10.5" fill="${t.muted}">Más</text>
-<text x="${P}" y="${y}" font-size="10.5" fill="${t.muted}">Incluye commits, PRs, issues y revisiones en repos públicos y privados.</text>`);
+<text x="${P}" y="${y}" font-size="10.5" fill="${t.muted}">Commits en la rama principal de tus repos públicos y privados (sin forks).</text>`);
   y += 26;
 
   const H = y;
@@ -384,6 +426,8 @@ ${sparkline(r.spark, C.spark, cy - 13, C.sparkW, 26, t, delay)}
   text { font-family: ${FONT}; }
   .grow { transform-box: fill-box; transform-origin: left center; animation: grow .9s cubic-bezier(.2,.8,.2,1) backwards; }
   .fade { animation: fade .6s ease-out backwards; }
+  .rise { transform-box: fill-box; transform-origin: center bottom; animation: rise .8s cubic-bezier(.2,.8,.2,1) backwards; }
+  @keyframes rise { from { transform: scaleY(0); } }
   .draw { stroke-dasharray: 1; animation: draw 1.1s ease-out backwards; }
   @keyframes grow { from { transform: scaleX(0); } }
   @keyframes fade { from { opacity: 0; } }
@@ -397,29 +441,48 @@ ${parts.join("\n")}
 }
 
 // ---------- Main ----------
-const json = await gql();
-const u = json.data.user;
-const cc = u.contributionsCollection;
-const { rows, all } = buildProjects(cc.commitContributionsByRepository);
-const days = cc.contributionCalendar.weeks.flatMap((w) => w.contributionDays);
+const src = await loadData();
+const repoList = src.repos.filter((r) => r.dates.length && !EXCLUDE.includes(r.name.toLowerCase()));
+const { rows, all } = buildProjects(repoList);
+const allDates = repoList.flatMap((r) => r.dates);
 
 const byMonth = new Map();
-for (const x of days) byMonth.set(monthKey(x.date), (byMonth.get(monthKey(x.date)) || 0) + x.contributionCount);
-const best = [...byMonth.entries()].sort((a, b) => b[1] - a[1])[0];
+for (const d of allDates) byMonth.set(monthKey(d), (byMonth.get(monthKey(d)) || 0) + 1);
+const [ty, tm] = TODAY.split("-").map(Number);
+const months = Array.from({ length: 12 }, (_, i) => {
+  const key = new Date(Date.UTC(ty, tm - 12 + i, 1)).toISOString().slice(0, 7);
+  return { key, label: MONTHS[Number(key.slice(5, 7)) - 1], year: key.slice(0, 4), value: byMonth.get(key) || 0 };
+});
+const best = months.reduce((a, b) => (b.value > a.value ? b : a), months[0]);
+
+// grilla de 53 semanas (domingo a sábado) que termina esta semana
+const perDay = new Map();
+for (const d of allDates) perDay.set(d, (perDay.get(d) || 0) + 1);
+const todayMs = Date.parse(TODAY + "T12:00:00Z");
+const startMs = todayMs - (52 * 7 + new Date(todayMs).getUTCDay()) * 86400000;
+const grid = [];
+for (let w = 0; w < 53; w++) {
+  const week = [];
+  for (let wd = 0; wd < 7; wd++) {
+    const date = new Date(startMs + (w * 7 + wd) * 86400000).toISOString().slice(0, 10);
+    week.push({ date, wd, v: perDay.get(date) || 0 });
+  }
+  grid.push(week);
+}
 
 const data = {
-  displayName: u.name || USER,
-  avatar: await avatarDataUri(u.avatarUrl),
+  displayName: src.name || USER,
+  avatar: await avatarDataUri(src.avatarUrl),
   rows,
   hiddenCount: Math.max(0, all.length - rows.length),
   projectCount: all.length,
-  privateCount: cc.commitContributionsByRepository.filter((r) => r.repository.isPrivate).length,
-  total: cc.commitContributionsByRepository.reduce((s, r) => s + r.contributions.totalCount, 0),
+  privateCount: repoList.filter((r) => r.isPrivate).length,
+  total: allDates.length,
   langs: languages(all),
-  streak: streaks(days),
-  weeks: cc.contributionCalendar.weeks,
-  calendarTotal: cc.contributionCalendar.totalContributions,
-  bestMonth: best && best[1] ? `${MONTHS[Number(best[0].slice(5, 7)) - 1]} ${best[0].slice(0, 4)}` : "—",
+  streak: streaks(new Set(allDates)),
+  grid,
+  activeDays: perDay.size,
+  bestMonth: best.value ? `${best.label} ${best.year}` : "—",
   updatedShort: new Date(TODAY + "T12:00:00Z").toLocaleDateString("es-CL", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }),
 };
 
@@ -427,4 +490,4 @@ await mkdir(OUT_DIR, { recursive: true });
 for (const mode of ["dark", "light"]) {
   await writeFile(`${OUT_DIR}/commits-${mode}.svg`, renderCard(data, THEMES[mode], mode));
 }
-console.log(`Panel generado en ${OUT_DIR}/ con ${rows.length} proyectos.`);
+console.log(`Panel generado en ${OUT_DIR}/: ${all.length} proyectos, ${allDates.length} commits.`);
