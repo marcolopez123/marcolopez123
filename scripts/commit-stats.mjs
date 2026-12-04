@@ -1,9 +1,10 @@
 // Panel de actividad de GitHub (incluye repos privados) en SVG, versión oscura y clara:
 //   assets/commits-dark.svg y assets/commits-light.svg
 //
-// Cuenta los commits directamente desde la rama principal de cada repo tuyo
-// (últimos 12 meses). Así no depende de que GitHub te atribuya cada commit
-// por email, y aparecen todos tus proyectos. Se omiten los forks.
+// Cuenta los commits de la rama principal de cada repo (últimos 12 meses):
+//  - Repos tuyos: todos los commits (no depende de que GitHub te los atribuya).
+//  - Repos de otros donde colaboras: solo TUS commits (por tu cuenta o AUTHOR_EMAILS).
+// Se omiten los forks.
 //
 // Variables de entorno:
 //   GH_TOKEN      Token personal con acceso a tus repos (obligatorio)
@@ -12,8 +13,11 @@
 //   MAX_REPOS     Proyectos a mostrar (por defecto: 6)
 //   OUT_DIR       Carpeta de salida (por defecto: assets)
 //   EXCLUDE_REPOS Repos a ocultar, separados por coma (por defecto: el repo del perfil)
-//   INCLUDE_REPOS Si se indica, SOLO se muestran estos repos (separados por coma)
-//   REPO_LABELS   Nombres para mostrar: "repo=Etiqueta; otro-repo=Otra etiqueta"
+//   INCLUDE_REPOS Si se indica, SOLO se muestran estos repos (separados por coma).
+//                 Para repos de otra persona usa "dueño/repo", ej: sebaezz/frontend-escala360
+//   AUTHOR_EMAILS Emails con los que haces commits, separados por coma (opcional).
+//                 Úsalo si tus commits en repos ajenos no están asociados a tu cuenta.
+//   REPO_LABELS   Nombres para mostrar: "repo=Etiqueta; dueño/repo=Otra etiqueta"
 //   MOCK_FILE     (solo pruebas) JSON con una respuesta simulada de la API
 //   NOW           (solo pruebas) fecha "hoy" en formato YYYY-MM-DD
 
@@ -26,9 +30,11 @@ const OUT_DIR = process.env.OUT_DIR || "assets";
 // Repos que no se muestran (por defecto, el propio repo del perfil). Separados por coma.
 const EXCLUDE = (process.env.EXCLUDE_REPOS ?? USER).split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
 const INCLUDE = (process.env.INCLUDE_REPOS || "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
-const wanted = (name) => {
-  const n = name.toLowerCase();
-  return INCLUDE.length ? INCLUDE.includes(n) : !EXCLUDE.includes(n);
+const AUTHOR_EMAILS = (process.env.AUTHOR_EMAILS || "").split(",").map((x) => x.trim()).filter(Boolean);
+const keysOf = (r) => [r.name.toLowerCase(), (r.nameWithOwner || r.name).toLowerCase()];
+const wanted = (r) => {
+  const k = keysOf(r);
+  return INCLUDE.length ? INCLUDE.some((x) => k.includes(x)) : !EXCLUDE.some((x) => k.includes(x));
 };
 const LABELS = Object.fromEntries(
   (process.env.REPO_LABELS || "").split(";").map((x) => x.split("=").map((y) => y.trim())).filter(([k, v]) => k && v).map(([k, v]) => [k.toLowerCase(), v])
@@ -36,33 +42,44 @@ const LABELS = Object.fromEntries(
 const TZ = "America/Santiago";
 const TODAY = process.env.NOW || new Date().toLocaleDateString("en-CA", { timeZone: TZ });
 
-const HISTORY = `
-  history(since: $since, first: 100, after: $hcursor) {
-    totalCount
-    pageInfo { hasNextPage endCursor }
-    nodes { committedDate }
-  }`;
+const REPO_FIELDS = `name nameWithOwner isPrivate isFork owner { login } primaryLanguage { name color }`;
 
-const QUERY_REPOS = `
-query ($login: String!, $since: GitTimestamp!, $cursor: String, $hcursor: String) {
-  user(login: $login) {
-    name
+const QUERY_LIST = `
+query ($cursor: String) {
+  viewer {
+    id login name
     avatarUrl(size: 112)
-    repositories(first: 50, after: $cursor, ownerAffiliations: OWNER, orderBy: { field: PUSHED_AT, direction: DESC }) {
+    repositories(
+      first: 100, after: $cursor,
+      affiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER],
+      ownerAffiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER],
+      orderBy: { field: PUSHED_AT, direction: DESC }
+    ) {
       pageInfo { hasNextPage endCursor }
-      nodes {
-        name isPrivate isFork
-        primaryLanguage { name color }
-        defaultBranchRef { target { ... on Commit { ${HISTORY} } } }
-      }
+      nodes { ${REPO_FIELDS} }
     }
   }
 }`;
 
+const QUERY_REPO = `
+query ($owner: String!, $name: String!) {
+  repository(owner: $owner, name: $name) { ${REPO_FIELDS} }
+}`;
+
 const QUERY_HISTORY = `
-query ($owner: String!, $name: String!, $since: GitTimestamp!, $hcursor: String) {
+query ($owner: String!, $name: String!, $since: GitTimestamp!, $hcursor: String, $author: CommitAuthor) {
   repository(owner: $owner, name: $name) {
-    defaultBranchRef { target { ... on Commit { ${HISTORY} } } }
+    defaultBranchRef {
+      target {
+        ... on Commit {
+          history(since: $since, first: 100, after: $hcursor, author: $author) {
+            totalCount
+            pageInfo { hasNextPage endCursor }
+            nodes { committedDate }
+          }
+        }
+      }
+    }
   }
 }`;
 
@@ -101,44 +118,77 @@ async function gql(query, variables) {
 
 const localDate = (iso) => new Date(iso).toLocaleDateString("en-CA", { timeZone: TZ });
 
-// Devuelve { name, avatarUrl, repos: [{ name, isPrivate, lang, langColor, dates: [YYYY-MM-DD] }] }
+async function commitDates(repo, since, author) {
+  const [owner, name] = repo.nameWithOwner.split("/");
+  const dates = [];
+  let hcursor = null;
+  do {
+    const data = await gql(QUERY_HISTORY, { owner, name, since, hcursor, author });
+    const h = data.repository?.defaultBranchRef?.target?.history;
+    if (!h) break;
+    dates.push(...h.nodes.map((n) => localDate(n.committedDate)));
+    hcursor = h.pageInfo.hasNextPage ? h.pageInfo.endCursor : null;
+  } while (hcursor);
+  return dates;
+}
+
+// Devuelve { name, avatarUrl, repos: [{ name, nameWithOwner, isPrivate, lang, langColor, dates: [YYYY-MM-DD] }] }
 async function loadData() {
   if (process.env.MOCK_FILE) return JSON.parse(await readFile(process.env.MOCK_FILE, "utf8"));
 
   const since = new Date(Date.parse(TODAY + "T00:00:00Z") - 365 * 86400000).toISOString();
-  const repos = [];
-  let cursor = null, user;
+
+  // 1) Repos tuyos y donde colaboras
+  const candidates = new Map();
+  let cursor = null, me;
   do {
-    const data = await gql(QUERY_REPOS, { login: USER, since, cursor, hcursor: null });
-    user = data.user;
-    for (const r of user.repositories.nodes) {
-      if (!wanted(r.name) || (r.isFork && !INCLUDE.length)) continue;
-      let h = r.defaultBranchRef?.target?.history;
-      if ((!h || !h.totalCount) && !INCLUDE.length) continue;
-      if (!h) h = { nodes: [], pageInfo: { hasNextPage: false } };
-      const dates = h.nodes.map((n) => localDate(n.committedDate));
-      while (h.pageInfo.hasNextPage) {
-        const more = await gql(QUERY_HISTORY, { owner: USER, name: r.name, since, hcursor: h.pageInfo.endCursor });
-        h = more.repository.defaultBranchRef.target.history;
-        dates.push(...h.nodes.map((n) => localDate(n.committedDate)));
-      }
-      repos.push({
-        name: r.name,
-        isPrivate: r.isPrivate,
-        lang: r.primaryLanguage?.name || "Otro",
-        langColor: r.primaryLanguage?.color || "#8b949e",
-        dates,
-      });
-    }
-    cursor = user.repositories.pageInfo.hasNextPage ? user.repositories.pageInfo.endCursor : null;
+    const data = await gql(QUERY_LIST, { cursor });
+    me = data.viewer;
+    for (const r of me.repositories.nodes) candidates.set(r.nameWithOwner.toLowerCase(), r);
+    cursor = me.repositories.pageInfo.hasNextPage ? me.repositories.pageInfo.endCursor : null;
   } while (cursor);
 
+  // 2) Repos pedidos como "dueño/repo" que no salieron en la lista
+  for (const inc of INCLUDE.filter((x) => x.includes("/") && !candidates.has(x))) {
+    const [owner, name] = inc.split("/");
+    try {
+      const data = await gql(QUERY_REPO, { owner, name });
+      if (data.repository) candidates.set(inc, data.repository);
+    } catch (e) {
+      console.warn(`⚠️  No pude leer ${inc}: ${e.message}`);
+    }
+  }
+
+  // 3) Commits de cada repo
+  const myAuthor = AUTHOR_EMAILS.length ? { emails: AUTHOR_EMAILS } : { id: me.id };
+  const repos = [];
+  for (const r of candidates.values()) {
+    if (!wanted(r) || (r.isFork && !INCLUDE.length)) continue;
+    const mine = r.owner.login.toLowerCase() === me.login.toLowerCase();
+    let dates = await commitDates(r, since, mine ? null : myAuthor);
+    if (!mine && AUTHOR_EMAILS.length) {
+      // además, los commits asociados a tu cuenta (sin duplicar si coinciden)
+      const byId = await commitDates(r, since, { id: me.id });
+      if (byId.length > dates.length) dates = byId;
+    }
+    if (!dates.length && !INCLUDE.length) continue;
+    repos.push({
+      name: r.name,
+      nameWithOwner: r.nameWithOwner,
+      isPrivate: r.isPrivate,
+      lang: r.primaryLanguage?.name || "Otro",
+      langColor: r.primaryLanguage?.color || "#8b949e",
+      dates,
+    });
+  }
+
   if (INCLUDE.length) {
-    const found = new Set(repos.map((r) => r.name.toLowerCase()));
-    const missing = INCLUDE.filter((n) => !found.has(n));
+    const found = repos.flatMap(keysOf);
+    const missing = INCLUDE.filter((n) => !found.includes(n));
     if (missing.length) console.warn(`⚠️  No encontré estos repos (revisa el nombre o el acceso del token): ${missing.join(", ")}`);
   }
-  return { name: user.name, avatarUrl: user.avatarUrl, repos };
+  for (const r of repos) console.log(`  · ${r.nameWithOwner}: ${r.dates.length} commits`);
+  return { name: me.name, avatarUrl: me.avatarUrl, repos };
 }
 
 async function avatarDataUri(url) {
@@ -173,7 +223,8 @@ function buildProjects(list) {
       if (b >= 0) spark[b]++;
       if (!last || d > last) last = d;
     }
-    return { name: LABELS[r.name.toLowerCase()] || r.name, isPrivate: r.isPrivate, lang: r.lang, langColor: r.langColor, commits: r.dates.length, spark, last };
+    const label = LABELS[(r.nameWithOwner || "").toLowerCase()] || LABELS[r.name.toLowerCase()];
+    return { name: label || r.name, isPrivate: r.isPrivate, lang: r.lang, langColor: r.langColor, commits: r.dates.length, spark, last };
   });
 
   if (PRIVATE_MODE === "group") {
@@ -458,7 +509,7 @@ ${parts.join("\n")}
 
 // ---------- Main ----------
 const src = await loadData();
-const repoList = src.repos.filter((r) => wanted(r.name) && (r.dates.length || INCLUDE.length));
+const repoList = src.repos.filter((r) => wanted(r) && (r.dates.length || INCLUDE.length));
 const { rows, all } = buildProjects(repoList);
 const allDates = repoList.flatMap((r) => r.dates);
 
