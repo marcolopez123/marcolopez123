@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="900" viewBox="0 0 840 900" role="img" aria-labelledby="t-light d-light">
 <title id="t-light">Actividad de desarrollo de Marco Lopez</title>
-<desc id="d-light">2795 commits en 12 meses. Aconta · API: 1164 commits; Aconta · Frontend: 800 commits; LOF · Frontend: 240 commits; Escala 360 · API: 236 commits; Escala 360 · Frontend: 182 commits; LOF · API: 153 commits; Escala 360 · App iOS: 20 commits</desc>
+<desc id="d-light">2869 commits en 12 meses. Aconta · API: 1167 commits; Aconta · Frontend: 805 commits; LOF · Frontend: 258 commits; Escala 360 · API: 242 commits; Escala 360 · Frontend: 191 commits; LOF · API: 175 commits; Escala 360 · App iOS: 31 commits</desc>
 <defs>
   <radialGradient id="glow-light" cx="0.08" cy="0" r="0.7">
     <stop offset="0" stop-color="#0969da" stop-opacity="0.07"/>
@@ -28,13 +28,13 @@
 <g transform="translate(808,50)">
   <rect x="-148" y="-14" width="148" height="24" rx="12" fill="#f6f8fa" stroke="#d8dee4"/>
   <circle cx="-134" cy="-2" r="3.5" fill="#3fb950"><animate attributeName="opacity" values="1;.35;1" dur="2s" repeatCount="indefinite"/></circle>
-  <text x="-124" y="2" font-size="11" fill="#424a53">Actualizado 8 dic 2026</text>
+  <text x="-124" y="2" font-size="11" fill="#424a53">Actualizado 9 dic 2026</text>
 </g>
 <g class="fade" style="animation-delay:0.05s">
 <rect x="32" y="106" width="185" height="78" rx="10" fill="#f6f8fa" stroke="#d8dee4"/>
 <g transform="translate(48,121)" fill="none" stroke="#0969da" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><path d="M1 8h4M11 8h4"/></g>
 <text x="70" y="133" font-size="11" font-weight="600" fill="#6e7781" letter-spacing=".4">COMMITS</text>
-<text x="48" y="167" font-size="28" font-weight="700" fill="#1f2328" font-variant-numeric="tabular-nums">2.795</text>
+<text x="48" y="167" font-size="28" font-weight="700" fill="#1f2328" font-variant-numeric="tabular-nums">2.869</text>
 <text x="143.5" y="167" font-size="11.5" fill="#6e7781">en 12 meses</text>
 </g>
 <g class="fade" style="animation-delay:0.12s">
@@ -48,7 +48,7 @@
 <rect x="426" y="106" width="185" height="78" rx="10" fill="#f6f8fa" stroke="#d8dee4"/>
 <g transform="translate(442,121)" fill="none" stroke="#0969da" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5c.4 2.2 3.5 3.6 3.5 7A3.5 3.5 0 0 1 4.5 8.5c0-1.3.6-2.2 1.3-2.9.1 1.1.7 1.8 1.4 1.9C7 5.5 7.3 3.3 8 1.5z"/></g>
 <text x="464" y="133" font-size="11" font-weight="600" fill="#6e7781" letter-spacing=".4">RACHA ACTUAL</text>
-<text x="442" y="167" font-size="28" font-weight="700" fill="#1f2328" font-variant-numeric="tabular-nums">10</text>
+<text x="442" y="167" font-size="28" font-weight="700" fill="#1f2328" font-variant-numeric="tabular-nums">11</text>
 <text x="485" y="167" font-size="11.5" fill="#6e7781">días seguidos</text>
 </g>
 <g class="fade" style="animation-delay:0.26s">
@@ -68,13 +68,13 @@
 <g transform="translate(63,241)" fill="none" stroke="#9a6700" stroke-width="1.4" stroke-linecap="round"><rect x="0.7" y="5" width="9" height="7" rx="1.6" fill="#9a6700" fill-opacity="0.15"/><path d="M2.7 5 V3.4 a2.5 2.5 0 0 1 5 0 V5"/></g>
 <text x="81" y="256" font-size="14" font-weight="600" fill="#1f2328">Aconta · API</text>
 <circle cx="68" cy="271" r="4" fill="#4F5D95"/>
-<text x="77" y="275" font-size="11.5" fill="#6e7781">PHP · hace 5 días</text>
-<text x="764" y="265" text-anchor="end" font-size="15" font-weight="700" fill="#1f2328" font-variant-numeric="tabular-nums">1.164</text>
-<text x="808" y="265" text-anchor="end" font-size="12" fill="#6e7781" font-variant-numeric="tabular-nums">42%</text>
+<text x="77" y="275" font-size="11.5" fill="#6e7781">PHP · ayer</text>
+<text x="764" y="265" text-anchor="end" font-size="15" font-weight="700" fill="#1f2328" font-variant-numeric="tabular-nums">1.167</text>
+<text x="808" y="265" text-anchor="end" font-size="12" fill="#6e7781" font-variant-numeric="tabular-nums">41%</text>
 </g>
-<path class="fade" style="animation-delay:0.25s" d="M312.0,270.8 L324.0,270.6 L336.0,271.4 L348.0,268.4 L360.0,271.0 L372.0,248.5 L384.0,265.1 L396.0,263.9 L408.0,261.6 L420.0,267.5 L432.0,265.7 L444.0,267.7 L444,273 L312,273 Z" fill="#0969da" fill-opacity="0.12"/>
-<path class="draw" style="animation-delay:0.25s" pathLength="1" d="M312.0,270.8 L324.0,270.6 L336.0,271.4 L348.0,268.4 L360.0,271.0 L372.0,248.5 L384.0,265.1 L396.0,263.9 L408.0,261.6 L420.0,267.5 L432.0,265.7 L444.0,267.7" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="fade" style="animation-delay:1.05s" cx="444.0" cy="267.7" r="3" fill="#0969da" stroke="#ffffff" stroke-width="2"/>
+<path class="fade" style="animation-delay:0.25s" d="M312.0,270.8 L324.0,270.6 L336.0,271.4 L348.0,268.3 L360.0,270.9 L372.0,248.5 L384.0,265.4 L396.0,263.9 L408.0,261.0 L420.0,268.1 L432.0,265.6 L444.0,267.6 L444,273 L312,273 Z" fill="#0969da" fill-opacity="0.12"/>
+<path class="draw" style="animation-delay:0.25s" pathLength="1" d="M312.0,270.8 L324.0,270.6 L336.0,271.4 L348.0,268.3 L360.0,270.9 L372.0,248.5 L384.0,265.4 L396.0,263.9 L408.0,261.0 L420.0,268.1 L432.0,265.6 L444.0,267.6" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="fade" style="animation-delay:1.05s" cx="444.0" cy="267.6" r="3" fill="#0969da" stroke="#ffffff" stroke-width="2"/>
 <rect x="474" y="256" width="210" height="8" rx="4" fill="#eaeef2"/>
 <path class="grow" style="animation-delay:0.25s" d="M474,256 H680 Q684,256 684,260 V260 Q684,264 680,264 H474 Z" fill="#0969da"/>
 <g class="fade" style="animation-delay:0.33s">
@@ -82,44 +82,44 @@
 <g transform="translate(63,293)" fill="none" stroke="#9a6700" stroke-width="1.4" stroke-linecap="round"><rect x="0.7" y="5" width="9" height="7" rx="1.6" fill="#9a6700" fill-opacity="0.15"/><path d="M2.7 5 V3.4 a2.5 2.5 0 0 1 5 0 V5"/></g>
 <text x="81" y="308" font-size="14" font-weight="600" fill="#1f2328">Aconta · Frontend</text>
 <circle cx="68" cy="323" r="4" fill="#41b883"/>
-<text x="77" y="327" font-size="11.5" fill="#6e7781">Vue · hace 5 días</text>
-<text x="764" y="317" text-anchor="end" font-size="15" font-weight="700" fill="#1f2328" font-variant-numeric="tabular-nums">800</text>
-<text x="808" y="317" text-anchor="end" font-size="12" fill="#6e7781" font-variant-numeric="tabular-nums">29%</text>
+<text x="77" y="327" font-size="11.5" fill="#6e7781">Vue · ayer</text>
+<text x="764" y="317" text-anchor="end" font-size="15" font-weight="700" fill="#1f2328" font-variant-numeric="tabular-nums">805</text>
+<text x="808" y="317" text-anchor="end" font-size="12" fill="#6e7781" font-variant-numeric="tabular-nums">28%</text>
 </g>
-<path class="fade" style="animation-delay:0.33s" d="M312.0,318.6 L324.0,321.1 L336.0,323.4 L348.0,320.8 L360.0,322.9 L372.0,300.5 L384.0,319.1 L396.0,315.3 L408.0,314.3 L420.0,315.4 L432.0,312.3 L444.0,317.3 L444,325 L312,325 Z" fill="#0969da" fill-opacity="0.12"/>
-<path class="draw" style="animation-delay:0.33s" pathLength="1" d="M312.0,318.6 L324.0,321.1 L336.0,323.4 L348.0,320.8 L360.0,322.9 L372.0,300.5 L384.0,319.1 L396.0,315.3 L408.0,314.3 L420.0,315.4 L432.0,312.3 L444.0,317.3" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="fade" style="animation-delay:1.13s" cx="444.0" cy="317.3" r="3" fill="#0969da" stroke="#ffffff" stroke-width="2"/>
+<path class="fade" style="animation-delay:0.33s" d="M312.0,318.6 L324.0,321.1 L336.0,323.4 L348.0,320.5 L360.0,323.2 L372.0,300.5 L384.0,319.0 L396.0,315.4 L408.0,313.4 L420.0,316.3 L432.0,312.2 L444.0,316.9 L444,325 L312,325 Z" fill="#0969da" fill-opacity="0.12"/>
+<path class="draw" style="animation-delay:0.33s" pathLength="1" d="M312.0,318.6 L324.0,321.1 L336.0,323.4 L348.0,320.5 L360.0,323.2 L372.0,300.5 L384.0,319.0 L396.0,315.4 L408.0,313.4 L420.0,316.3 L432.0,312.2 L444.0,316.9" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="fade" style="animation-delay:1.13s" cx="444.0" cy="316.9" r="3" fill="#0969da" stroke="#ffffff" stroke-width="2"/>
 <rect x="474" y="308" width="210" height="8" rx="4" fill="#eaeef2"/>
-<path class="grow" style="animation-delay:0.33s" d="M474,308 H614 Q618,308 618,312 V312 Q618,316 614,316 H474 Z" fill="#0969da"/>
+<path class="grow" style="animation-delay:0.33s" d="M474,308 H615 Q619,308 619,312 V312 Q619,316 615,316 H474 Z" fill="#0969da"/>
 <rect x="22" y="340" width="796" height="48" rx="8" fill="#f6f8fa"/>
 <g class="fade" style="animation-delay:0.41s">
 <text x="32" y="361" font-size="12" font-weight="600" fill="#6e7781" font-variant-numeric="tabular-nums">03</text>
 <g transform="translate(63,345)" fill="none" stroke="#9a6700" stroke-width="1.4" stroke-linecap="round"><rect x="0.7" y="5" width="9" height="7" rx="1.6" fill="#9a6700" fill-opacity="0.15"/><path d="M2.7 5 V3.4 a2.5 2.5 0 0 1 5 0 V5"/></g>
 <text x="81" y="360" font-size="14" font-weight="600" fill="#1f2328">LOF · Frontend</text>
 <circle cx="68" cy="375" r="4" fill="#41b883"/>
-<text x="77" y="379" font-size="11.5" fill="#6e7781">Vue · hace 4 días</text>
-<text x="764" y="369" text-anchor="end" font-size="15" font-weight="700" fill="#1f2328" font-variant-numeric="tabular-nums">240</text>
+<text x="77" y="379" font-size="11.5" fill="#6e7781">Vue · hoy</text>
+<text x="764" y="369" text-anchor="end" font-size="15" font-weight="700" fill="#1f2328" font-variant-numeric="tabular-nums">258</text>
 <text x="808" y="369" text-anchor="end" font-size="12" fill="#6e7781" font-variant-numeric="tabular-nums">9%</text>
 </g>
-<path class="fade" style="animation-delay:0.41s" d="M312.0,375.5 L324.0,355.3 L336.0,364.9 L348.0,367.7 L360.0,352.5 L372.0,358.9 L384.0,363.5 L396.0,370.9 L408.0,372.3 L420.0,365.8 L432.0,373.7 L444.0,374.6 L444,377 L312,377 Z" fill="#0969da" fill-opacity="0.12"/>
-<path class="draw" style="animation-delay:0.41s" pathLength="1" d="M312.0,375.5 L324.0,355.3 L336.0,364.9 L348.0,367.7 L360.0,352.5 L372.0,358.9 L384.0,363.5 L396.0,370.9 L408.0,372.3 L420.0,365.8 L432.0,373.7 L444.0,374.6" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="fade" style="animation-delay:1.21s" cx="444.0" cy="374.6" r="3" fill="#0969da" stroke="#ffffff" stroke-width="2"/>
+<path class="fade" style="animation-delay:0.41s" d="M312.0,375.5 L324.0,352.5 L336.0,369.4 L348.0,367.7 L360.0,354.2 L372.0,359.4 L384.0,364.7 L396.0,370.7 L408.0,372.9 L420.0,366.4 L432.0,372.9 L444.0,367.7 L444,377 L312,377 Z" fill="#0969da" fill-opacity="0.12"/>
+<path class="draw" style="animation-delay:0.41s" pathLength="1" d="M312.0,375.5 L324.0,352.5 L336.0,369.4 L348.0,367.7 L360.0,354.2 L372.0,359.4 L384.0,364.7 L396.0,370.7 L408.0,372.9 L420.0,366.4 L432.0,372.9 L444.0,367.7" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="fade" style="animation-delay:1.21s" cx="444.0" cy="367.7" r="3" fill="#0969da" stroke="#ffffff" stroke-width="2"/>
 <rect x="474" y="360" width="210" height="8" rx="4" fill="#eaeef2"/>
-<path class="grow" style="animation-delay:0.41s" d="M474,360 H513 Q517,360 517,364 V364 Q517,368 513,368 H474 Z" fill="#0969da"/>
+<path class="grow" style="animation-delay:0.41s" d="M474,360 H516 Q520,360 520,364 V364 Q520,368 516,368 H474 Z" fill="#0969da"/>
 <g class="fade" style="animation-delay:0.49s">
 <text x="32" y="413" font-size="12" font-weight="600" fill="#6e7781" font-variant-numeric="tabular-nums">04</text>
 <g transform="translate(63,397)" fill="none" stroke="#9a6700" stroke-width="1.4" stroke-linecap="round"><rect x="0.7" y="5" width="9" height="7" rx="1.6" fill="#9a6700" fill-opacity="0.15"/><path d="M2.7 5 V3.4 a2.5 2.5 0 0 1 5 0 V5"/></g>
 <text x="81" y="412" font-size="14" font-weight="600" fill="#1f2328">Escala 360 · API</text>
 <circle cx="68" cy="427" r="4" fill="#4F5D95"/>
 <text x="77" y="431" font-size="11.5" fill="#6e7781">PHP · hoy</text>
-<text x="764" y="421" text-anchor="end" font-size="15" font-weight="700" fill="#1f2328" font-variant-numeric="tabular-nums">236</text>
+<text x="764" y="421" text-anchor="end" font-size="15" font-weight="700" fill="#1f2328" font-variant-numeric="tabular-nums">242</text>
 <text x="808" y="421" text-anchor="end" font-size="12" fill="#6e7781" font-variant-numeric="tabular-nums">8%</text>
 </g>
-<path class="fade" style="animation-delay:0.49s" d="M312.0,423.8 L324.0,427.5 L336.0,409.9 L348.0,425.8 L360.0,424.8 L372.0,424.5 L384.0,425.1 L396.0,427.2 L408.0,426.5 L420.0,422.8 L432.0,404.5 L444.0,407.9 L444,429 L312,429 Z" fill="#0969da" fill-opacity="0.12"/>
-<path class="draw" style="animation-delay:0.49s" pathLength="1" d="M312.0,423.8 L324.0,427.5 L336.0,409.9 L348.0,425.8 L360.0,424.8 L372.0,424.5 L384.0,425.1 L396.0,427.2 L408.0,426.5 L420.0,422.8 L432.0,404.5 L444.0,407.9" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="fade" style="animation-delay:1.29s" cx="444.0" cy="407.9" r="3" fill="#0969da" stroke="#ffffff" stroke-width="2"/>
+<path class="fade" style="animation-delay:0.49s" d="M312.0,424.0 L324.0,426.5 L336.0,411.8 L348.0,425.3 L360.0,425.6 L372.0,424.6 L384.0,425.3 L396.0,427.2 L408.0,426.5 L420.0,423.0 L432.0,404.5 L444.0,408.3 L444,429 L312,429 Z" fill="#0969da" fill-opacity="0.12"/>
+<path class="draw" style="animation-delay:0.49s" pathLength="1" d="M312.0,424.0 L324.0,426.5 L336.0,411.8 L348.0,425.3 L360.0,425.6 L372.0,424.6 L384.0,425.3 L396.0,427.2 L408.0,426.5 L420.0,423.0 L432.0,404.5 L444.0,408.3" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="fade" style="animation-delay:1.29s" cx="444.0" cy="408.3" r="3" fill="#0969da" stroke="#ffffff" stroke-width="2"/>
 <rect x="474" y="412" width="210" height="8" rx="4" fill="#eaeef2"/>
-<path class="grow" style="animation-delay:0.49s" d="M474,412 H513 Q517,412 517,416 V416 Q517,420 513,420 H474 Z" fill="#0969da"/>
+<path class="grow" style="animation-delay:0.49s" d="M474,412 H514 Q518,412 518,416 V416 Q518,420 514,420 H474 Z" fill="#0969da"/>
 <rect x="22" y="444" width="796" height="48" rx="8" fill="#f6f8fa"/>
 <g class="fade" style="animation-delay:0.57s">
 <text x="32" y="465" font-size="12" font-weight="600" fill="#6e7781" font-variant-numeric="tabular-nums">05</text>
@@ -127,55 +127,55 @@
 <text x="81" y="464" font-size="14" font-weight="600" fill="#1f2328">Escala 360 · Frontend</text>
 <circle cx="68" cy="479" r="4" fill="#41b883"/>
 <text x="77" y="483" font-size="11.5" fill="#6e7781">Vue · hoy</text>
-<text x="764" y="473" text-anchor="end" font-size="15" font-weight="700" fill="#1f2328" font-variant-numeric="tabular-nums">182</text>
+<text x="764" y="473" text-anchor="end" font-size="15" font-weight="700" fill="#1f2328" font-variant-numeric="tabular-nums">191</text>
 <text x="808" y="473" text-anchor="end" font-size="12" fill="#6e7781" font-variant-numeric="tabular-nums">7%</text>
 </g>
-<path class="fade" style="animation-delay:0.57s" d="M312.0,479.5 L324.0,479.5 L336.0,479.5 L348.0,479.5 L360.0,477.5 L372.0,476.4 L384.0,478.4 L396.0,478.9 L408.0,478.7 L420.0,476.7 L432.0,456.5 L444.0,461.8 L444,481 L312,481 Z" fill="#0969da" fill-opacity="0.12"/>
-<path class="draw" style="animation-delay:0.57s" pathLength="1" d="M312.0,479.5 L324.0,479.5 L336.0,479.5 L348.0,479.5 L360.0,477.5 L372.0,476.4 L384.0,478.4 L396.0,478.9 L408.0,478.7 L420.0,476.7 L432.0,456.5 L444.0,461.8" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="fade" style="animation-delay:1.37s" cx="444.0" cy="461.8" r="3" fill="#0969da" stroke="#ffffff" stroke-width="2"/>
+<path class="fade" style="animation-delay:0.57s" d="M312.0,479.5 L324.0,479.5 L336.0,479.5 L348.0,479.5 L360.0,477.6 L372.0,476.5 L384.0,478.4 L396.0,479.0 L408.0,478.7 L420.0,476.8 L432.0,456.5 L444.0,460.8 L444,481 L312,481 Z" fill="#0969da" fill-opacity="0.12"/>
+<path class="draw" style="animation-delay:0.57s" pathLength="1" d="M312.0,479.5 L324.0,479.5 L336.0,479.5 L348.0,479.5 L360.0,477.6 L372.0,476.5 L384.0,478.4 L396.0,479.0 L408.0,478.7 L420.0,476.8 L432.0,456.5 L444.0,460.8" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="fade" style="animation-delay:1.37s" cx="444.0" cy="460.8" r="3" fill="#0969da" stroke="#ffffff" stroke-width="2"/>
 <rect x="474" y="464" width="210" height="8" rx="4" fill="#eaeef2"/>
-<path class="grow" style="animation-delay:0.57s" d="M474,464 H503 Q507,464 507,468 V468 Q507,472 503,472 H474 Z" fill="#0969da"/>
+<path class="grow" style="animation-delay:0.57s" d="M474,464 H504 Q508,464 508,468 V468 Q508,472 504,472 H474 Z" fill="#0969da"/>
 <g class="fade" style="animation-delay:0.65s">
 <text x="32" y="517" font-size="12" font-weight="600" fill="#6e7781" font-variant-numeric="tabular-nums">06</text>
 <g transform="translate(63,501)" fill="none" stroke="#9a6700" stroke-width="1.4" stroke-linecap="round"><rect x="0.7" y="5" width="9" height="7" rx="1.6" fill="#9a6700" fill-opacity="0.15"/><path d="M2.7 5 V3.4 a2.5 2.5 0 0 1 5 0 V5"/></g>
 <text x="81" y="516" font-size="14" font-weight="600" fill="#1f2328">LOF · API</text>
 <circle cx="68" cy="531" r="4" fill="#4F5D95"/>
-<text x="77" y="535" font-size="11.5" fill="#6e7781">PHP · hace 4 días</text>
-<text x="764" y="525" text-anchor="end" font-size="15" font-weight="700" fill="#1f2328" font-variant-numeric="tabular-nums">153</text>
-<text x="808" y="525" text-anchor="end" font-size="12" fill="#6e7781" font-variant-numeric="tabular-nums">5%</text>
+<text x="77" y="535" font-size="11.5" fill="#6e7781">PHP · hoy</text>
+<text x="764" y="525" text-anchor="end" font-size="15" font-weight="700" fill="#1f2328" font-variant-numeric="tabular-nums">175</text>
+<text x="808" y="525" text-anchor="end" font-size="12" fill="#6e7781" font-variant-numeric="tabular-nums">6%</text>
 </g>
-<path class="fade" style="animation-delay:0.65s" d="M312.0,521.8 L324.0,531.5 L336.0,522.7 L348.0,515.6 L360.0,508.5 L372.0,510.3 L384.0,521.8 L396.0,515.6 L408.0,528.8 L420.0,508.5 L432.0,528.0 L444.0,529.7 L444,533 L312,533 Z" fill="#0969da" fill-opacity="0.12"/>
-<path class="draw" style="animation-delay:0.65s" pathLength="1" d="M312.0,521.8 L324.0,531.5 L336.0,522.7 L348.0,515.6 L360.0,508.5 L372.0,510.3 L384.0,521.8 L396.0,515.6 L408.0,528.8 L420.0,508.5 L432.0,528.0 L444.0,529.7" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="fade" style="animation-delay:1.45s" cx="444.0" cy="529.7" r="3" fill="#0969da" stroke="#ffffff" stroke-width="2"/>
+<path class="fade" style="animation-delay:0.65s" d="M312.0,521.8 L324.0,528.8 L336.0,525.3 L348.0,515.6 L360.0,508.5 L372.0,510.3 L384.0,521.8 L396.0,514.7 L408.0,529.7 L420.0,508.5 L432.0,526.2 L444.0,512.0 L444,533 L312,533 Z" fill="#0969da" fill-opacity="0.12"/>
+<path class="draw" style="animation-delay:0.65s" pathLength="1" d="M312.0,521.8 L324.0,528.8 L336.0,525.3 L348.0,515.6 L360.0,508.5 L372.0,510.3 L384.0,521.8 L396.0,514.7 L408.0,529.7 L420.0,508.5 L432.0,526.2 L444.0,512.0" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="fade" style="animation-delay:1.45s" cx="444.0" cy="512.0" r="3" fill="#0969da" stroke="#ffffff" stroke-width="2"/>
 <rect x="474" y="516" width="210" height="8" rx="4" fill="#eaeef2"/>
-<path class="grow" style="animation-delay:0.65s" d="M474,516 H498 Q502,516 502,520 V520 Q502,524 498,524 H474 Z" fill="#0969da"/>
+<path class="grow" style="animation-delay:0.65s" d="M474,516 H501 Q505,516 505,520 V520 Q505,524 501,524 H474 Z" fill="#0969da"/>
 <rect x="22" y="548" width="796" height="48" rx="8" fill="#f6f8fa"/>
 <g class="fade" style="animation-delay:0.73s">
 <text x="32" y="569" font-size="12" font-weight="600" fill="#6e7781" font-variant-numeric="tabular-nums">07</text>
 <g transform="translate(63,553)" fill="none" stroke="#9a6700" stroke-width="1.4" stroke-linecap="round"><rect x="0.7" y="5" width="9" height="7" rx="1.6" fill="#9a6700" fill-opacity="0.15"/><path d="M2.7 5 V3.4 a2.5 2.5 0 0 1 5 0 V5"/></g>
 <text x="81" y="568" font-size="14" font-weight="600" fill="#1f2328">Escala 360 · App iOS</text>
 <circle cx="68" cy="583" r="4" fill="#F05138"/>
-<text x="77" y="587" font-size="11.5" fill="#6e7781">Swift · hoy</text>
-<text x="764" y="577" text-anchor="end" font-size="15" font-weight="700" fill="#1f2328" font-variant-numeric="tabular-nums">20</text>
+<text x="77" y="587" font-size="11.5" fill="#6e7781">Swift · ayer</text>
+<text x="764" y="577" text-anchor="end" font-size="15" font-weight="700" fill="#1f2328" font-variant-numeric="tabular-nums">31</text>
 <text x="808" y="577" text-anchor="end" font-size="12" fill="#6e7781" font-variant-numeric="tabular-nums">1%</text>
 </g>
 <path class="fade" style="animation-delay:0.73s" d="M312.0,583.5 L324.0,583.5 L336.0,583.5 L348.0,583.5 L360.0,583.5 L372.0,583.5 L384.0,583.5 L396.0,583.5 L408.0,583.5 L420.0,583.5 L432.0,583.5 L444.0,560.5 L444,585 L312,585 Z" fill="#0969da" fill-opacity="0.12"/>
 <path class="draw" style="animation-delay:0.73s" pathLength="1" d="M312.0,583.5 L324.0,583.5 L336.0,583.5 L348.0,583.5 L360.0,583.5 L372.0,583.5 L384.0,583.5 L396.0,583.5 L408.0,583.5 L420.0,583.5 L432.0,583.5 L444.0,560.5" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle class="fade" style="animation-delay:1.53s" cx="444.0" cy="560.5" r="3" fill="#0969da" stroke="#ffffff" stroke-width="2"/>
 <rect x="474" y="568" width="210" height="8" rx="4" fill="#eaeef2"/>
-<path class="grow" style="animation-delay:0.73s" d="M474,568 H474 Q478,568 478,572 V572 Q478,576 474,576 H474 Z" fill="#0969da"/>
+<path class="grow" style="animation-delay:0.73s" d="M474,568 H476 Q480,568 480,572 V572 Q480,576 476,576 H474 Z" fill="#0969da"/>
 <text x="32" y="638" font-size="14" font-weight="700" fill="#1f2328">Lenguajes por commits</text>
-<path class="grow" style="animation-delay:0.60s" d="M37,654 H461.17280858676213 V664 H37 A5,5 0 0 1 37,654 Z" fill="#4F5D95"/>
-<path class="grow" style="animation-delay:0.70s" d="M463.17280858676213,654 H800.4472271914133 V664 H463.17280858676213 Z" fill="#41b883"/>
-<path class="grow" style="animation-delay:0.80s" d="M802.4472271914133,654 H803 A5,5 0 0 1 803,664 H802.4472271914133 Z" fill="#F05138"/>
+<path class="grow" style="animation-delay:0.60s" d="M37,654 H458.4363889857093 V664 H37 A5,5 0 0 1 37,654 Z" fill="#4F5D95"/>
+<path class="grow" style="animation-delay:0.70s" d="M460.4363889857093,654 H797.6151969327292 V664 H460.4363889857093 Z" fill="#41b883"/>
+<path class="grow" style="animation-delay:0.80s" d="M799.6151969327292,654 H803 A5,5 0 0 1 803,664 H799.6151969327292 Z" fill="#F05138"/>
 <circle cx="36" cy="680" r="4" fill="#4F5D95"/>
-<text x="45" y="684" font-size="12" fill="#424a53">PHP <tspan fill="#6e7781">56%</tspan></text>
+<text x="45" y="684" font-size="12" fill="#424a53">PHP <tspan fill="#6e7781">55%</tspan></text>
 <circle cx="115.52000000000001" cy="680" r="4" fill="#41b883"/>
 <text x="124.52000000000001" y="684" font-size="12" fill="#424a53">Vue <tspan fill="#6e7781">44%</tspan></text>
 <circle cx="195.04000000000002" cy="680" r="4" fill="#F05138"/>
 <text x="204.04000000000002" y="684" font-size="12" fill="#424a53">Swift <tspan fill="#6e7781">1%</tspan></text>
 <text x="32" y="726" font-size="14" font-weight="700" fill="#1f2328">Commits del año</text>
-<text x="808" y="726" text-anchor="end" font-size="11.5" fill="#6e7781">2.795 commits · 249 días activos · mejor mes: <tspan fill="#1f2328" font-weight="700">may 2026</tspan></text>
+<text x="808" y="726" text-anchor="end" font-size="11.5" fill="#6e7781">2.869 commits · 251 días activos · mejor mes: <tspan fill="#1f2328" font-weight="700">may 2026</tspan></text>
 <text x="118" y="750" font-size="10.5" fill="#6e7781">ene</text>
 <text x="174" y="750" font-size="10.5" fill="#6e7781">feb</text>
 <text x="230" y="750" font-size="10.5" fill="#6e7781">mar</text>
@@ -237,12 +237,12 @@
 <g class="fade" style="animation-delay:1.228s"><rect x="678" y="758" width="11" height="11" rx="2.5" fill="#f0f3f6" stroke="#d8dee4" stroke-opacity="0.5"><title>2026-10-11: 0 commits</title></rect><rect x="678" y="772" width="11" height="11" rx="2.5" fill="#f0f3f6" stroke="#d8dee4" stroke-opacity="0.5"><title>2026-10-12: 0 commits</title></rect><rect x="678" y="786" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-10-13: 6 commits</title></rect><rect x="678" y="800" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-10-14: 6 commits</title></rect><rect x="678" y="814" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-10-15: 3 commits</title></rect><rect x="678" y="828" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-10-16: 14 commits</title></rect><rect x="678" y="842" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-10-17: 8 commits</title></rect></g>
 <g class="fade" style="animation-delay:1.240s"><rect x="692" y="758" width="11" height="11" rx="2.5" fill="#f0f3f6" stroke="#d8dee4" stroke-opacity="0.5"><title>2026-10-18: 0 commits</title></rect><rect x="692" y="772" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-10-19: 6 commits</title></rect><rect x="692" y="786" width="11" height="11" rx="2.5" fill="#1f6fd1"><title>2026-10-20: 42 commits</title></rect><rect x="692" y="800" width="11" height="11" rx="2.5" fill="#1f6fd1"><title>2026-10-21: 45 commits</title></rect><rect x="692" y="814" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-10-22: 18 commits</title></rect><rect x="692" y="828" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-10-23: 3 commits</title></rect><rect x="692" y="842" width="11" height="11" rx="2.5" fill="#f0f3f6" stroke="#d8dee4" stroke-opacity="0.5"><title>2026-10-24: 0 commits</title></rect></g>
 <g class="fade" style="animation-delay:1.252s"><rect x="706" y="758" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-10-25: 22 commits</title></rect><rect x="706" y="772" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-10-26: 30 commits</title></rect><rect x="706" y="786" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-10-27: 16 commits</title></rect><rect x="706" y="800" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-10-28: 14 commits</title></rect><rect x="706" y="814" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-10-29: 30 commits</title></rect><rect x="706" y="828" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-10-30: 19 commits</title></rect><rect x="706" y="842" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-10-31: 12 commits</title></rect></g>
-<g class="fade" style="animation-delay:1.264s"><rect x="720" y="758" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-11-01: 5 commits</title></rect><rect x="720" y="772" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-11-02: 17 commits</title></rect><rect x="720" y="786" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-11-03: 20 commits</title></rect><rect x="720" y="800" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-11-04: 14 commits</title></rect><rect x="720" y="814" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-11-05: 3 commits</title></rect><rect x="720" y="828" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-11-06: 11 commits</title></rect><rect x="720" y="842" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-11-07: 6 commits</title></rect></g>
-<g class="fade" style="animation-delay:1.276s"><rect x="734" y="758" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-11-08: 2 commits</title></rect><rect x="734" y="772" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-11-09: 9 commits</title></rect><rect x="734" y="786" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-11-10: 23 commits</title></rect><rect x="734" y="800" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-11-11: 5 commits</title></rect><rect x="734" y="814" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-11-12: 13 commits</title></rect><rect x="734" y="828" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-11-13: 1 commit</title></rect><rect x="734" y="842" width="11" height="11" rx="2.5" fill="#f0f3f6" stroke="#d8dee4" stroke-opacity="0.5"><title>2026-11-14: 0 commits</title></rect></g>
-<g class="fade" style="animation-delay:1.288s"><rect x="748" y="758" width="11" height="11" rx="2.5" fill="#f0f3f6" stroke="#d8dee4" stroke-opacity="0.5"><title>2026-11-15: 0 commits</title></rect><rect x="748" y="772" width="11" height="11" rx="2.5" fill="#f0f3f6" stroke="#d8dee4" stroke-opacity="0.5"><title>2026-11-16: 0 commits</title></rect><rect x="748" y="786" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-11-17: 4 commits</title></rect><rect x="748" y="800" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-11-18: 26 commits</title></rect><rect x="748" y="814" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-11-19: 7 commits</title></rect><rect x="748" y="828" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-11-20: 7 commits</title></rect><rect x="748" y="842" width="11" height="11" rx="2.5" fill="#f0f3f6" stroke="#d8dee4" stroke-opacity="0.5"><title>2026-11-21: 0 commits</title></rect></g>
-<g class="fade" style="animation-delay:1.300s"><rect x="762" y="758" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-11-22: 9 commits</title></rect><rect x="762" y="772" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-11-23: 2 commits</title></rect><rect x="762" y="786" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-11-24: 9 commits</title></rect><rect x="762" y="800" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-11-25: 22 commits</title></rect><rect x="762" y="814" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-11-26: 6 commits</title></rect><rect x="762" y="828" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-11-27: 1 commit</title></rect><rect x="762" y="842" width="11" height="11" rx="2.5" fill="#f0f3f6" stroke="#d8dee4" stroke-opacity="0.5"><title>2026-11-28: 0 commits</title></rect></g>
-<g class="fade" style="animation-delay:1.312s"><rect x="776" y="758" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-11-29: 5 commits</title></rect><rect x="776" y="772" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-11-30: 6 commits</title></rect><rect x="776" y="786" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-12-01: 11 commits</title></rect><rect x="776" y="800" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-12-02: 15 commits</title></rect><rect x="776" y="814" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-12-03: 11 commits</title></rect><rect x="776" y="828" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-12-04: 9 commits</title></rect><rect x="776" y="842" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-12-05: 6 commits</title></rect></g>
-<g class="fade" style="animation-delay:1.324s"><rect x="790" y="758" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-12-06: 20 commits</title></rect><rect x="790" y="772" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-12-07: 21 commits</title></rect><rect x="790" y="786" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-12-08: 25 commits</title></rect></g>
+<g class="fade" style="animation-delay:1.264s"><rect x="720" y="758" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-11-01: 5 commits</title></rect><rect x="720" y="772" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-11-02: 17 commits</title></rect><rect x="720" y="786" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-11-03: 20 commits</title></rect><rect x="720" y="800" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-11-04: 14 commits</title></rect><rect x="720" y="814" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-11-05: 3 commits</title></rect><rect x="720" y="828" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-11-06: 11 commits</title></rect><rect x="720" y="842" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-11-07: 10 commits</title></rect></g>
+<g class="fade" style="animation-delay:1.276s"><rect x="734" y="758" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-11-08: 2 commits</title></rect><rect x="734" y="772" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-11-09: 9 commits</title></rect><rect x="734" y="786" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-11-10: 23 commits</title></rect><rect x="734" y="800" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-11-11: 5 commits</title></rect><rect x="734" y="814" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-11-12: 13 commits</title></rect><rect x="734" y="828" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-11-13: 5 commits</title></rect><rect x="734" y="842" width="11" height="11" rx="2.5" fill="#f0f3f6" stroke="#d8dee4" stroke-opacity="0.5"><title>2026-11-14: 0 commits</title></rect></g>
+<g class="fade" style="animation-delay:1.288s"><rect x="748" y="758" width="11" height="11" rx="2.5" fill="#f0f3f6" stroke="#d8dee4" stroke-opacity="0.5"><title>2026-11-15: 0 commits</title></rect><rect x="748" y="772" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-11-16: 2 commits</title></rect><rect x="748" y="786" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-11-17: 4 commits</title></rect><rect x="748" y="800" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-11-18: 26 commits</title></rect><rect x="748" y="814" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-11-19: 7 commits</title></rect><rect x="748" y="828" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-11-20: 7 commits</title></rect><rect x="748" y="842" width="11" height="11" rx="2.5" fill="#f0f3f6" stroke="#d8dee4" stroke-opacity="0.5"><title>2026-11-21: 0 commits</title></rect></g>
+<g class="fade" style="animation-delay:1.300s"><rect x="762" y="758" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-11-22: 9 commits</title></rect><rect x="762" y="772" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-11-23: 12 commits</title></rect><rect x="762" y="786" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-11-24: 9 commits</title></rect><rect x="762" y="800" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-11-25: 24 commits</title></rect><rect x="762" y="814" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-11-26: 6 commits</title></rect><rect x="762" y="828" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-11-27: 5 commits</title></rect><rect x="762" y="842" width="11" height="11" rx="2.5" fill="#f0f3f6" stroke="#d8dee4" stroke-opacity="0.5"><title>2026-11-28: 0 commits</title></rect></g>
+<g class="fade" style="animation-delay:1.312s"><rect x="776" y="758" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-11-29: 5 commits</title></rect><rect x="776" y="772" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-11-30: 9 commits</title></rect><rect x="776" y="786" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-12-01: 11 commits</title></rect><rect x="776" y="800" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-12-02: 15 commits</title></rect><rect x="776" y="814" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-12-03: 18 commits</title></rect><rect x="776" y="828" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-12-04: 9 commits</title></rect><rect x="776" y="842" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-12-05: 6 commits</title></rect></g>
+<g class="fade" style="animation-delay:1.324s"><rect x="790" y="758" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-12-06: 22 commits</title></rect><rect x="790" y="772" width="11" height="11" rx="2.5" fill="#5f9be3"><title>2026-12-07: 21 commits</title></rect><rect x="790" y="786" width="11" height="11" rx="2.5" fill="#1f6fd1"><title>2026-12-08: 53 commits</title></rect><rect x="790" y="800" width="11" height="11" rx="2.5" fill="#a8c8f0"><title>2026-12-09: 8 commits</title></rect></g>
 <text x="700" y="874" text-anchor="end" font-size="10.5" fill="#6e7781">Menos</text>
 <rect x="708" y="864" width="11" height="11" rx="2.5" fill="#f0f3f6"/>
 <rect x="722" y="864" width="11" height="11" rx="2.5" fill="#a8c8f0"/>
